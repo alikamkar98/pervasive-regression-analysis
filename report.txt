@@ -1,0 +1,28 @@
+
+“The FFT analysis showed that the dominant spectral energy of the acceleration signals lies below 5 Hz, with higher frequencies exhibiting substantially lower magnitudes. 
+Consequently, a low-pass cutoff frequency of 5 Hz was selected.”
+
+
+filtfilt:
+runs the filter forward and backward
+cancels phase delay
+result: no time lag
+
+
+
+What filter was used (exactly)
+Type: Low-pass Butterworth filter
+Order: 4
+Cutoff frequency: 5 Hz
+Sampling rate: 100 Hz
+Application: Zero-phase (filtfilt)
+
+
+Butterworth filters are chosen because:
+smooth frequency response
+no ripples (unlike Chebyshev / Elliptic)
+standard choice in biomechanics and activity analysis
+
+We used a low-pass filter because your signal is linear acceleration without gravity,
+and we want to remove high-frequency noise, not remove a physical component like gravity.
+A band-pass filter is mainly used when gravity is present or when you want to isolate a specific motion frequency band.

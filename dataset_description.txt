@@ -1,0 +1,34 @@
+Dataset Description – Motion Regression Data Collection
+
+This dataset contains synchronized and trimmed linear acceleration data recorded using two smartphones.
+Phone 1 was attached to the wrist, and Phone 2 was placed in the front trouser pocket. Both devices
+recorded 3-axis linear acceleration using the Phyphox application.
+
+To create a synchronization reference, the recording session followed this procedure:
+I walked for a short period, intentionally stopped to generate a clear still segment in both datasets,
+and then started walking again. This still moment was later used to identify the beginning of the
+useful walking data.
+
+Both datasets were trimmed to remove the initial walking, the first still segment, and the final stillness
+at the end of the recording, keeping only the continuous walking portion:
+
+Phone 1 (Wrist):
+• Removed rows 0–1893 (startup walking + first still segment)
+• Removed rows 14522–end (final stillness)
+• Kept rows 1894–14521 as the clean walking sequence
+
+Phone 2 (Pocket):
+• Removed rows 0–2115 (startup walking + first still segment)
+• Removed rows 14822–end (final stillness)
+• Kept rows 2116–14821 as the clean walking sequence
+
+Because the two devices registered the still segment at slightly different times, the beginning of the
+walking portion was offset. The start of walking in the trimmed Phone 2 data occurred approximately
+2.2 seconds later than in Phone 1. To synchronize the recordings, the timestamps of Phone 2 were
+shifted by –2.2 seconds so that both datasets start at the same walking moment.
+
+The sampling rate of both devices was approximately 100 Hz, calculated from the average difference
+between consecutive timestamps (≈ 0.010015 s → 99.84 Hz).
+
+The resulting files now contain synchronized, continuous walking data and are ready for preprocessing
+and regression training in the second deadline.
